@@ -94,12 +94,16 @@ jobs:
       # No [skip ci] in the message (VEL-2529): a squash merge copies commit
       # titles onto main and the token would suppress the deploy. A push_token
       # push re-runs this workflow once, which finds no diff and exits: no loop.
+      # The root .licenserc.yaml is the copy this job made above, so it stays out
+      # even when the repo tracks a file of that name; -u keeps out the rest of
+      # what the job leaves behind (VEL-6049).
       - name: Commit and push if changes
         run: |
-          git diff --exit-code && exit 0
+          STAMPED=(. ':(exclude).licenserc.yaml')
+          git diff --exit-code -- "${STAMPED[@]}" && exit 0
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add .
+          git add -u -- "${STAMPED[@]}"
           git commit -m "chore: update license headers"
           git push
 

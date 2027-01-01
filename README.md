@@ -37,7 +37,7 @@ Callers pinned to a SHA do not receive fixes to this workflow. Pins at or before
 
 That's it. On the next push to any non-main branch, the workflow will:
 
-1. **Fix** — add missing licence headers and auto-commit them. The commit is pushed with `push_token` (falling back to `GITHUB_TOKEN`), so the PR's CI runs on it like on any other commit; there is deliberately no `[skip ci]`, which would leak into squash-merge messages on `main` and skip the deploy
+1. **Fix** — add missing licence headers and auto-commit them. The commit is pushed with `push_token` (falling back to `GITHUB_TOKEN`), so the PR's CI runs on it like on any other commit; there is deliberately no `[skip ci]`, which would leak into squash-merge messages on `main` and skip the deploy. The commit holds only files git already tracks, and never the root `.licenserc.yaml`: the job writes the merged config there, so a copy of your own is neither used nor changed
 2. **Check** — verify all files have valid headers (fails the check if any are missing)
 
 ## Repo-Specific Ignore Patterns
